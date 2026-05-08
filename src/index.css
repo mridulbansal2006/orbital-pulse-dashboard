@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 8 17 31;
+  --bg-soft: 13 24 42;
+  --panel: 12 20 36;
+  --panel-strong: 16 28 49;
+  --line: 128 153 190;
+  --text: 239 245 255;
+  --muted: 167 181 210;
+  --accent: 71 168 255;
+  --accent-strong: 17 111 206;
+}
+
+html.light {
+  --bg: 241 246 255;
+  --bg-soft: 231 240 252;
+  --panel: 255 255 255;
+  --panel-strong: 247 250 255;
+  --line: 154 177 210;
+  --text: 16 26 44;
+  --muted: 87 101 126;
+  --accent: 20 111 211;
+  --accent-strong: 7 82 166;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(71, 168, 255, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 141, 90, 0.14), transparent 24%),
+    linear-gradient(180deg, rgb(var(--bg)) 0%, rgb(var(--bg-soft)) 100%);
+  color: rgb(var(--text));
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 78%);
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply focus:outline-none;
+  }
+}
+
+@layer components {
+  .panel {
+    border: 1px solid rgb(var(--line) / 0.16);
+    background:
+      linear-gradient(180deg, rgb(var(--panel) / 0.92), rgb(var(--panel-strong) / 0.88));
+    @apply rounded-[30px] shadow-glow backdrop-blur-xl;
+  }
+
+  .chip {
+    border: 1px solid rgb(var(--line) / 0.16);
+    background: rgb(var(--panel-strong) / 0.55);
+    @apply inline-flex items-center rounded-full px-4 py-2 text-sm backdrop-blur-md;
+  }
+
+  .eyebrow {
+    color: rgb(var(--muted));
+    @apply text-xs uppercase tracking-[0.28em];
+  }
+
+  .field {
+    border: 1px solid rgb(var(--line) / 0.2);
+    background: rgb(var(--panel-strong) / 0.55);
+    color: rgb(var(--text));
+    @apply w-full rounded-[20px] px-4 py-3 text-sm transition;
+  }
+
+  .field::placeholder {
+    color: rgb(var(--muted));
+  }
+
+  .field:focus {
+    border-color: rgb(var(--accent) / 0.42);
+    box-shadow: 0 0 0 4px rgb(var(--accent) / 0.12);
+  }
+
+  .surface-button {
+    border: 1px solid rgb(var(--line) / 0.16);
+    background: rgb(var(--panel-strong) / 0.55);
+    color: rgb(var(--text));
+    @apply inline-flex items-center justify-center rounded-[18px] px-4 py-2.5 text-sm font-medium transition;
+  }
+
+  .surface-button:hover {
+    transform: translateY(-1px);
+    background: rgb(var(--panel-strong) / 0.72);
+  }
+
+  .surface-button-primary {
+    border: 1px solid rgb(var(--accent) / 0.22);
+    background:
+      linear-gradient(135deg, rgb(var(--accent-strong)), rgb(var(--accent)));
+    color: white;
+    @apply inline-flex items-center justify-center rounded-[18px] px-4 py-2.5 text-sm font-medium shadow-glow transition;
+  }
+
+  .surface-button-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+}
+
+.leaflet-container {
+  background: #08111f;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(8, 17, 31, 0.95);
+  color: white;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 17, 31, 0.8) !important;
+  color: #cbd5e1 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #d9eeff !important;
+}
